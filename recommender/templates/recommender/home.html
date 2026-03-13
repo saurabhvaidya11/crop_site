@@ -1,0 +1,179 @@
+{% extends "recommender/base.html" %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero-gradient rounded-4 p-5 mb-4 text-white">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+
+            <h1 class="display-5 fw-bold mb-3">
+                Smart Crop Recommender
+            </h1>
+
+            <p class="lead text-white-50 mb-4">
+                Enter soil & weather parameters to get instant, ML-powered crop suggestions.
+                Clean UI, secure accounts, and detailed history — all in one place.
+            </p>
+
+            <div class="d-flex gap-3 flex-nowrap">
+                {% if user.is_authenticated and user.is_staff %}
+                <a href="#" class="btn btn-light d-flex align-items-center gap-2 px-4 py-2">
+                    <i class="fa-solid fa-gauge"></i>
+                    <span>Admin Dashboard</span>
+                </a>
+
+                <a href="#" class="btn btn-outline-light d-flex align-items-center gap-2 px-4 py-2">
+                    <i class="fa-solid fa-table"></i>
+                    <span>View Predictions</span>
+                </a>
+
+                {% elif user.is_authenticated and not user.is_staff %}
+                <a href="#" class="btn btn-outline-light d-flex align-items-center gap-2 px-4 py-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Predict Now</span>
+                </a>
+
+                <a href="#" class="btn btn-outline-light d-flex align-items-center gap-2 px-4 py-2">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>My History</span>
+                </a>
+
+                {% else %}
+                <a href="#" class="btn btn-outline-light d-flex align-items-center gap-2 px-4 py-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>User Login</span>
+                </a>
+
+                <a href="#" class="btn btn-outline-light d-flex align-items-center gap-2 px-4 py-2">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Create Account</span>
+                </a>
+
+                <a href="#" class="btn btn-outline-light d-flex align-items-center gap-2 px-4 py-2">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Admin Login</span>
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="mt-4 small text-white-50">
+                <i class="fa-solid fa-shield-halved me-1"></i>
+                Your Predictions are saved privately in your Account
+            </div>
+        </div>
+
+        <div class="col-lg-5 text-center">
+            
+            <img src="{% static 'images/about.png' %}"
+                 style="max-height:420px; object-fit:contain;"
+                 alt="Crop Recommendation Illustration"
+                 class="img-fluid rounded-4 shadow-lg">
+        </div>
+    </div>
+
+    <div class="row g-3 mt-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-tile">
+                <div class="state-title">Users</div>
+                <div class="state-value">{{total_users}}</div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="stat-tile">
+                <div class="state-title">Predictions</div>
+                <div class="state-value">{{total_predictions}}</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MODULES SECTION -->
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Modules</h2>
+        <p class="text-muted mb-0">Key modules of the system</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- User Module -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold">User Module</h4>
+                    <ul class="list-unstyled text-muted mb-0">
+                        <li>Signup & Login</li>
+                        <li>Crop Recommendation Prediction</li>
+                        <li>View Prediction History</li>
+                        <li>Edit Profile & Change Password</li>
+                        <li>Secure Logout</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Module -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold">Admin Module</h4>
+                    <ul class="list-unstyled text-muted mb-0">
+                        <li>Admin Login</li>
+                        <li>Manage Users</li>
+                        <li>View All Predictions</li>
+                        <li>Dashboard Analytics</li>
+                        <li>Export Reports</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGIES SECTION -->
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Technologies Used</h2>
+        <p class="text-muted mb-0">Tools & frameworks used</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-3"><div class="card p-3 text-center shadow-sm">Python</div></div>
+        <div class="col-lg-3"><div class="card p-3 text-center shadow-sm">Django</div></div>
+        <div class="col-lg-3"><div class="card p-3 text-center shadow-sm">Machine Learning</div></div>
+        <div class="col-lg-3"><div class="card p-3 text-center shadow-sm">Bootstrap</div></div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="mb-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">How It Works</h2>
+        <p class="text-muted mb-0">Simple working flow</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card p-4 shadow-sm text-center">
+                <h5>1. User Input</h5>
+                <p>Farmer enters soil and climate parameters.</p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card p-4 shadow-sm text-center">
+                <h5>2. Prediction Engine</h5>
+                <p>ML model predicts best crop.</p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card p-4 shadow-sm text-center">
+                <h5>3. Result & History</h5>
+                <p>User views result and saves prediction history.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
